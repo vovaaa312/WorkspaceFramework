@@ -126,7 +126,12 @@ export function WorkspacesPage() {
           >
             <div className="flex-1 min-w-0">
               <div className="flex items-center gap-2 mb-1">
-                <span className="font-medium text-gray-900 truncate">{ws.name}</span>
+                <Link
+                  to={`/workspaces/${ws.id}`}
+                  className="font-medium text-gray-900 truncate hover:text-indigo-600 transition-colors"
+                >
+                  {ws.name}
+                </Link>
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${ROLE_BADGE[ws.myRole]}`}>
                   {ws.myRole}
                 </span>
@@ -137,8 +142,14 @@ export function WorkspacesPage() {
             </div>
             <div className="flex items-center gap-2 ml-4 shrink-0">
               <Link
-                to={`/workspaces/${ws.id}/members`}
+                to={`/workspaces/${ws.id}`}
                 className="text-sm text-indigo-600 hover:underline"
+              >
+                Open
+              </Link>
+              <Link
+                to={`/workspaces/${ws.id}/members`}
+                className="text-sm text-gray-500 hover:text-indigo-600 transition-colors"
               >
                 Members
               </Link>
