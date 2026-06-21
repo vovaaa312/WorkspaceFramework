@@ -7,7 +7,7 @@ import { DataTable, type Column } from '../components/DataTable'
 import { useAuth } from '../contexts/AuthContext'
 import type { MemberDto, WorkspaceDto, WorkspaceRole } from '../types'
 
-const ROLES: WorkspaceRole[] = ['MEMBER', 'ADMIN', 'OWNER']
+const ROLES: WorkspaceRole[] = ['MEMBER', 'ADMIN']
 
 const ROLE_BADGE: Record<WorkspaceRole, string> = {
   OWNER: 'bg-indigo-100 text-indigo-700',
