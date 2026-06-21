@@ -19,3 +19,6 @@ Thumbs.db
 
 # Claude memory (local only)
 .claude/
+
+# Claude project instructions (local only)
+CLAUDE.md
