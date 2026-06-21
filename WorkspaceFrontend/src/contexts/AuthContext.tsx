@@ -1,16 +1,23 @@
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react'
+import type { GlobalRole } from '../types'
 
-function emailFromToken(token: string): string | null {
+interface JwtPayload {
+  sub?: string
+  role?: string
+}
+
+function parseToken(token: string): JwtPayload {
   try {
-    return JSON.parse(atob(token.split('.')[1])).sub ?? null
+    return JSON.parse(atob(token.split('.')[1]))
   } catch {
-    return null
+    return {}
   }
 }
 
 interface AuthState {
   token: string | null
   email: string | null
+  globalRole: GlobalRole | null
   login: (token: string) => void
   logout: () => void
 }
@@ -18,26 +25,34 @@ interface AuthState {
 const AuthContext = createContext<AuthState | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'))
-  const [email, setEmail] = useState<string | null>(() => {
+  const init = () => {
     const t = localStorage.getItem('token')
-    return t ? emailFromToken(t) : null
-  })
+    if (!t) return { email: null, globalRole: null }
+    const p = parseToken(t)
+    return { email: p.sub ?? null, globalRole: (p.role as GlobalRole) ?? null }
+  }
+
+  const [token, setToken] = useState<string | null>(() => localStorage.getItem('token'))
+  const [email, setEmail] = useState<string | null>(() => init().email)
+  const [globalRole, setGlobalRole] = useState<GlobalRole | null>(() => init().globalRole)
 
   const login = useCallback((newToken: string) => {
     localStorage.setItem('token', newToken)
+    const p = parseToken(newToken)
     setToken(newToken)
-    setEmail(emailFromToken(newToken))
+    setEmail(p.sub ?? null)
+    setGlobalRole((p.role as GlobalRole) ?? null)
   }, [])
 
   const logout = useCallback(() => {
     localStorage.removeItem('token')
     setToken(null)
     setEmail(null)
+    setGlobalRole(null)
   }, [])
 
   return (
-    <AuthContext.Provider value={{ token, email, login, logout }}>
+    <AuthContext.Provider value={{ token, email, globalRole, login, logout }}>
       {children}
     </AuthContext.Provider>
   )

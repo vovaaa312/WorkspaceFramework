@@ -3,7 +3,7 @@ import { useAuth } from '../contexts/AuthContext'
 import type { ReactNode } from 'react'
 
 export function Layout({ children }: { children: ReactNode }) {
-  const { logout } = useAuth()
+  const { logout, email, globalRole } = useAuth()
   const navigate = useNavigate()
 
   function handleLogout() {
@@ -17,12 +17,22 @@ export function Layout({ children }: { children: ReactNode }) {
         <Link to="/workspaces" className="text-lg font-semibold text-gray-900 hover:text-indigo-600">
           WorkspaceFramework
         </Link>
-        <button
-          onClick={handleLogout}
-          className="text-sm text-gray-500 hover:text-red-600 transition-colors"
-        >
-          Logout
-        </button>
+        <div className="flex items-center gap-4">
+          {globalRole === 'SUPER_ADMIN' && (
+            <Link to="/admin" className="text-sm text-purple-600 hover:text-purple-700 font-medium transition-colors">
+              Admin
+            </Link>
+          )}
+          <Link to="/profile" className="text-sm text-gray-500 hover:text-gray-800 transition-colors">
+            {email}
+          </Link>
+          <button
+            onClick={handleLogout}
+            className="text-sm text-gray-400 hover:text-red-600 transition-colors"
+          >
+            Logout
+          </button>
+        </div>
       </header>
       <main className="max-w-4xl mx-auto p-6">{children}</main>
     </div>
