@@ -11,4 +11,5 @@ public interface WorkspaceMemberRepository extends JpaRepository<WorkspaceMember
     List<WorkspaceMember> findAllByWorkspaceId(Long workspaceId);
     boolean existsByWorkspaceIdAndUserId(Long workspaceId, Long userId);
     void deleteAllByWorkspaceId(Long workspaceId);
+    int countByWorkspaceId(Long workspaceId);
 }

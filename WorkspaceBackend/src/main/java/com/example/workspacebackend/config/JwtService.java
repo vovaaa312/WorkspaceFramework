@@ -1,5 +1,6 @@
 package com.example.workspacebackend.config;
 
+import com.example.workspacebackend.model.User;
 import io.jsonwebtoken.*;
 import io.jsonwebtoken.io.Decoders;
 import io.jsonwebtoken.security.Keys;
@@ -23,10 +24,11 @@ public class JwtService {
         this.expirationMs = expirationMs;
     }
 
-    public String generateToken(String email) {
+    public String generateToken(User user) {
         long now = System.currentTimeMillis();
         return Jwts.builder()
-            .subject(email)
+            .subject(user.getEmail())
+            .claim("role", user.getGlobalRole().name())
             .issuedAt(new Date(now))
             .expiration(new Date(now + expirationMs))
             .signWith(signingKey)

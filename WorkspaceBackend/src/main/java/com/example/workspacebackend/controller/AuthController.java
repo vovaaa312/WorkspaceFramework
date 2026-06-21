@@ -34,7 +34,7 @@ public class AuthController {
             .globalRole(GlobalRole.USER)
             .build();
         userRepository.save(user);
-        String token = jwtService.generateToken(user.getEmail());
+        String token = jwtService.generateToken(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(new AuthResponseDto(token));
     }
 
@@ -43,7 +43,9 @@ public class AuthController {
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(dto.email(), dto.password())
         );
-        String token = jwtService.generateToken(dto.email());
+        User user = userRepository.findByEmail(dto.email())
+            .orElseThrow(() -> new RuntimeException("User not found"));
+        String token = jwtService.generateToken(user);
         return ResponseEntity.ok(new AuthResponseDto(token));
     }
 }
